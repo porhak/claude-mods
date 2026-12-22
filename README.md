@@ -29,6 +29,15 @@ The mod works straight away. For updates, removal and other ways to install, see
 > A mod is code that runs on your computer. Before you install any mod, from here
 > or anywhere else, look at what it does. Each mod's README says what it reads and changes.
 
+## Learn and teach
+
+- **[The lesson](https://porhak.github.io/claude-mods/)**: everything on one page, with a demo to try, diagrams,
+  prompts to copy and a quiz
+- **[The slides](https://porhak.github.io/claude-mods/slides.html)**: 14 slides for teaching a group. Press
+  → for the next slide, `N` for speaker notes and `F` for full screen
+
+Both are single files in `docs/`. They also open without the internet.
+
 ## Guides
 
 **I want to use a mod**
@@ -57,7 +66,7 @@ claude-mods/
 │   └── session-picker/               one folder for each mod
 ├── templates/
 │   └── starter-mod/                  a small working mod to copy
-├── docs/                             guides for everyone
+├── docs/                             guides, the lesson (index.html) and slides (slides.html)
 ├── scripts/check.sh                  checks every mod
 └── .github/workflows/check.yml       runs the same check on GitHub
 ```

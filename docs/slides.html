@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Code mods slides</title>
+<meta name="description" content="Fourteen slides that teach what a Claude Code mod is and how to make one, with a demo and speaker notes.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#eef5f1);--soft:light-dark(#4a4f55,#a9b8b0);--green:light-dark(#00804b,#3ddc97);--mist:light-dark(#eafaf2,#0e2118);--line:light-dark(#d5ddd9,#244034);--bad:light-dark(#b3261e,#ff9a8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+code,pre,.term{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.term{background:#1a1a1a;color:#d4d4d4;border-radius:12px;font-size:14px;line-height:1.45;overflow:hidden;display:flex;flex-direction:column;height:480px;text-align:left;color-scheme:dark;position:relative}
+.term .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);flex:1;min-height:0}
+.term .chat{padding:16px;overflow:auto}.term .chat p{margin:0 0 12px}
+.term .pane{background:#262626;display:flex;flex-direction:column;padding:10px 12px;min-height:0}
+.term .closed{display:none}.term .shut{grid-template-columns:1fr}
+.term .find{display:flex;gap:8px;align-items:center}.term input{flex:1;background:none;border:0;border-bottom:1px solid #555;color:#fff;font:inherit;font-size:16px;padding:4px 0;outline-offset:0}
+.term .bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;color:#a8a8a8;padding:6px 0}
+.term button{background:none;border:0;color:#e88a6c;font:inherit;padding:4px 2px;text-align:left}
+.term .rows{overflow:auto;flex:1}.term .row{display:block;width:100%;color:#a8a8a8;padding:4px 10px;border-left:3px solid transparent}
+.term .row:nth-child(odd){background:#383838}.term .row.on{border-left-color:#fff}.term .row:hover{border-left-color:#aaa}
+.term .row span{display:flex;gap:12px;justify-content:space-between}.term .row b,.term .row i{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;font-style:normal}
+.term .row b{color:#fff}.term .row em{flex:none;font-style:normal}.term .row.now b{color:#e88a6c}.term .row.now em{color:#5fd07a;font-weight:700}
+.term .open{font-weight:700;margin:6px 14px;align-self:start}.term .box{border-block:1px solid #555;margin:0 14px 12px;padding:6px 0;color:#a8a8a8}
+.term .say{position:absolute;left:12px;right:12px;bottom:58px;background:#eafaf2;color:#0b0b10;border-radius:8px;padding:8px 12px}.term .say:empty{display:none}
+@media(max-width:640px){.term{height:600px}.term .top{grid-template-columns:1fr;grid-template-rows:auto 1fr}.term .top.shut{grid-template-rows:1fr}.term .top:not(.shut) .chat{max-height:92px}}
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;font-weight:600}.lanes span{margin:0 6px;padding:10px 4px;background:var(--ink);color:var(--bg);border-radius:8px}
+.flow{background:linear-gradient(var(--line),var(--line)) 16.67% 0/2px 100% no-repeat,linear-gradient(var(--line),var(--line)) 50% 0/2px 100% no-repeat,linear-gradient(var(--line),var(--line)) 83.33% 0/2px 100% no-repeat;padding:10px 0}
+.msg{width:33.33%;margin-left:16.67%;border:0;background:none;padding:6px 0 10px;display:block;position:relative;text-align:center;border-bottom:3px solid var(--soft)}
+.msg.r{margin-left:50%}.msg span{background:var(--bg);padding:1px 4px;border-radius:4px}
+.msg::after{content:"";position:absolute;bottom:-8px;right:-1px;border:6px solid transparent;border-left:10px solid var(--soft);border-right:0}
+.msg.back::after{right:auto;left:-1px;border-left:0;border-right:10px solid var(--soft)}
+.msg.on{border-color:var(--green);font-weight:700}.msg.on::after{border-left-color:var(--green)}.msg.back.on::after{border-right-color:var(--green)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+html,body{height:100%}body{margin:0;background:#050806;font:24px/1.45 Inter,system-ui,sans-serif;overflow:hidden;color:var(--ink)}
+#stage{position:absolute;width:1280px;height:720px;transform-origin:0 0}
+.s{position:absolute;inset:0;background:var(--bg);padding:56px 72px;display:none;flex-direction:column;gap:28px;overflow:hidden}.s.on{display:flex}
+.s h1{font-size:76px}.s h2{font-size:46px}.s p{margin:0;max-width:52ch}.green{background:#00a862!important;color:#06140d}
+.fill{flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px}.cols{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.big{font-size:30px}.quiet{color:var(--soft)}.s pre{margin:0;background:#12161a;color:#e8eeea;border-radius:12px;padding:22px 26px;font-size:20px;line-height:1.45;white-space:pre-wrap}
+.s .term{height:540px;font-size:18px}.s .term input{font-size:18px}
+.s .msg{font-size:20px;padding:4px 0 8px}.s .lanes span{font-size:24px}
+.grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:56px 44px;align-content:center;font-size:28px}.grid b,.steps b{display:block;font-size:42px;font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;color:var(--green)}
+.tbl{display:grid;grid-template-columns:1fr 1fr;align-content:center;flex:1}.tbl>*{font-size:27px;padding:15px 24px 15px 0;border-bottom:2px solid var(--line)}
+.steps{flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:12px;align-items:center;font-size:20px}.steps div{background:var(--mist);border-radius:12px;padding:22px 14px;min-height:320px;font-size:22px}.steps b{font-size:28px;margin-bottom:14px}.steps .hot{background:#00a862;color:#06140d}.steps .hot b{color:inherit}
+.badge{font-family:ui-monospace,Consolas,monospace;background:#1a1a1a;color:#e88a6c;border-radius:12px;padding:22px 30px;font-weight:700;font-size:34px;display:inline-block}.wide .badge{font-size:52px;padding:36px 44px}.wide p{font-size:32px}.badge.g{color:#5fd07a}
+.s a{color:inherit}.card{align-self:stretch;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:22px;background:var(--mist)}.card .big{font-size:34px}.card .mock{background:#1a1a1a;color:#d4d4d4;border-radius:12px;padding:20px 24px;font:20px/1.7 ui-monospace,Consolas,monospace;flex:1}.mock b{color:#e88a6c}.mock div{padding:2px 10px;border-left:3px solid transparent}.mock .hi{background:#383838;border-color:#fff;color:#fff}
+:fullscreen #ui{opacity:0}:fullscreen #ui:hover,:fullscreen #ui:focus-within{opacity:1}
+#ui{position:fixed;right:12px;bottom:12px;display:flex;gap:6px;align-items:center;font-size:15px;z-index:9;background:#0b0b10;color:#fff;border-radius:10px;padding:4px}#ui button,#ui a{background:none;border:0;color:#fff;min-width:44px;min-height:40px;padding:0 10px;font-size:15px;text-decoration:none;display:grid;place-items:center}
+#notes{position:fixed;left:0;right:0;bottom:0;background:#fff8d6;color:#0b0b10;padding:16px 24px 64px;font-size:19px;z-index:8;max-height:45%;overflow:auto}#notes[hidden]{display:none}
+@media(max-width:640px){.s .term{height:540px}.s .term .top{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:1fr}.s .term .top.shut{grid-template-columns:1fr}.s .term .top:not(.shut) .chat{max-height:none}}
+@media print{@page{size:1280px 720px;margin:0}html,body{height:auto;overflow:visible;background:none}#ui,#notes{display:none!important}#stage{position:static;transform:none!important;height:auto}.s{display:flex!important;position:relative;height:720px;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body><main id="stage">
+<section class="s green" data-n="Welcome. Ask: who has lost an old conversation and wanted it back? Today we see a small tool that solves this, and how to make tools like it. You do not need to be a programmer."><div class="fill"><h1>Make your own button in Claude Code</h1><p class="big">What a mod is, how one works, and how to make yours</p><div><span class="badge">[ Sessions ]</span></div></div></section>
+<section class="s" data-n="A session is one conversation with Claude Code. They are saved on your computer. Claude Code can already resume them with a command. We wanted something easier: see them all, and click. That is what a mod can do: add the thing you wish was there."><h2>A mod adds the thing you wish was there</h2><div class="cols"><div class="card" style="background:none;box-shadow:inset 0 0 0 2px var(--line)"><p class="big"><b>Before</b></p><p>Remember a command, type it, then look for the right conversation.</p><div class="mock">❯ what was that command?<br>❯ _</div></div><div class="card"><p class="big"><b>With a mod</b></p><p>Click one button. See your sessions. Click the one you want.</p><div class="mock"><div class="hi">Fix the login page</div><div>Write tests for the cart</div><div>Plan the new home page</div><b>[ Sessions ]</b></div></div></div><p class="quiet">A mod is a plugin that changes Claude Code's own look or behaviour.</p></section>
+<section class="s" data-n="Do this live. Click a session. Click the Sessions button to open the list again. Type a word in search. Press the letter a to show all projects, then pick a session from another project and read the message. The sessions are made up."><h2>Try it: pick an old session</h2><div id="demo"></div></section>
+<section class="s" data-n="This is the most important idea. The mod does not run all the time. It waits. Claude Code tells it when something happens, and the mod answers. Each answer is a small function called a hook."><h2>Claude Code asks, and the mod answers</h2><div class="tbl"><b>What happens</b><b>What the mod answers</b><span>A session starts</span><span>"Add a command called /sessions."</span><span>Claude Code draws the strip above the prompt</span><span>"Put my button there."</span><span>You click the button</span><span>"Read the session files and open my pane."</span><span>You click a session</span><span>"Close my pane and resume that session."</span></div><p class="quiet">Each answer is a small function called a <b>hook</b>.</p></section>
+<section class="s" data-n="Click each arrow, from 1 to 8, and read the sentence at the bottom. Notice that the mod never reads files or draws by itself. It always asks Claude Code to do it."><h2>One click makes eight small steps</h2><div id="flow"></div><p id="explain" style="max-width:none"></p></section>
+<section class="s" data-n="A mod is only a folder with a few small files. The main code is register.tsx. The others describe the mod, or test it. Every mod in our repository has the same shape, so when you know one, you know them all."><h2>A mod is one small folder</h2><div class="cols"><pre>my-mod/
+├── .claude-plugin/plugin.json
+├── hooks/hooks.json
+├── hooks/register.tsx
+├── types/index.d.ts
+├── tests/
+├── tsconfig.json
+├── README.md
+└── CHANGELOG.md</pre><div style="display:grid;gap:18px"><p><b>plugin.json</b> is the name and version.</p><p><b>register.tsx</b> is the main code.</p><p><b>index.d.ts</b> lists what the mod remembers.</p><p><b>tests</b> check that it works.</p><p><b>README</b> tells people how to use it.</p></div></div></section>
+<section class="s" data-n="The first request was one sentence. Claude did not start with code. It asked questions, each with a few choices. If you do not know an answer, ask Claude which one it recommends and why."><h2>It started with one sentence, then questions</h2><p class="big">"List my previous sessions so I can pick one and resume it."</p><div class="tbl"><b>Claude asked</b><b>We chose</b><span>Where should the list appear?</span><span>In a pane, only when I ask</span><span>What should each row show?</span><span>Title, age and last prompt</span><span>What else can it do?</span><span>Nothing. It never deletes a session</span></div></section>
+<section class="s" data-n="Read both aloud. Ask the group: what does the second one say that the first does not? Answers: the place, what happens after the click, what must stay, and how to test it. The better version was written afterwards."><h2>Say where, what happens, and what must stay</h2><div class="cols" style="grid-template-columns:.8fr 1.2fr"><div style="display:grid;gap:14px"><b class="big">What we typed</b><p>"Instead of typing /sessions, add an interface or UI for me to click to open that pane, somewhere easy for me to click."</p></div><div style="display:grid;gap:14px"><b class="big">Better prompt</b><pre id="better"></pre></div></div></section>
+<section class="s" data-n="Exercise, five minutes. Each person thinks of one small thing that annoys them in Claude Code, and answers these six questions. It is fine to write: I am not sure, suggest one."><h2>Answer six questions before you ask</h2><div class="grid"><div><b>Goal</b>What do you want to be able to do?</div><div><b>Place</b>Where should it appear?</div><div><b>Use</b>What do you click or press?</div><div><b>Content</b>What should it show?</div><div><b>Limits</b>What must it never do?</div><div><b>Check</b>How will you know it works?</div></div></section>
+<section class="s" data-n="The first automated tests passed, but problems were still there. We found most of them by opening a real window and pressing real keys. The last one was found by the check on GitHub, which uses Linux."><h2>Real use found what our first tests missed</h2><div class="tbl"><b>What we saw</b><b>The fix</b><span>↓ scrolled the list, but the highlight stayed</span><span>The mod moves the highlight itself</span><span>Search looked empty, but was still on</span><span>A line says what is matched</span><span>The icon ☰ made a strange gap</span><span>The plain word "Sessions"</span><span>Tests failed on Linux</span><span>Tests for both kinds of file path</span></div></section>
+<section class="s" data-n="The first version was small. We used it, and then we knew what was missing. Do not try to plan everything at the start."><h2>Use it first, then improve it</h2><div class="cols wide"><div style="display:grid;gap:24px"><div><span class="badge g">● active</span></div><p>We could not easily see which session we were in.</p></div><div style="display:grid;gap:24px"><div><span class="badge">[ Sessions ]</span></div><p>We wanted to click instead of typing a command.</p></div></div></section>
+<section class="s" data-n="These steps work for any mod. The green step is the one people forget: use it yourself, in a real window. Copy the starter mod from the repository so you begin with something that works."><h2>Seven steps from idea to shared mod</h2><div class="steps"><div><b>Idea</b>What is annoying today?</div><div><b>Prompt</b>Answer the six questions</div><div><b>Plan</b>Agree before any code</div><div><b>Build</b>Start from the starter mod</div><div class="hot"><b>Use it</b>Test in a real window</div><div><b>Improve</b>Fix what bothers you</div><div><b>Share</b>Check, then push</div></div></section>
+<section class="s" data-n="Show the install line. It works for anyone with Claude Code in a terminal. Explain the two safety points: look for private information before you publish, and look at what a mod does before you install it."><h2>Anyone can install it with one line</h2><div class="fill"><pre style="font-size:24px">/plugin install session-picker --marketplace porhak/claude-mods</pre><p><b>Before you share:</b> look for keys, passwords and private names.</p><p><b>Before you install:</b> read what the mod does. It is code that runs on your computer.</p><p><b>When you change it:</b> raise the version number, or people do not get the change.</p></div></section>
+<section class="s green" data-n="Give people time to start. Everything is on the detailed page: the demo, all the prompts to copy, the steps, help for problems and a quiz. End with the quiz if you have time."><div class="fill"><h1>Your turn</h1><p class="big">Think of one small thing you wish Claude Code had. Answer the six questions, and ask Claude to build it.</p><p>All the details, prompts and a quiz: <a href="./">porhak.github.io/claude-mods</a></p><p>The code and guides: <a href="https://github.com/porhak/claude-mods">github.com/porhak/claude-mods</a></p></div></section>
+</main><aside id="notes" hidden aria-label="Speaker notes"></aside>
+<div id="ui"><button id="prev" aria-label="Previous slide">←</button><span id="num"></span><button id="nxt" aria-label="Next slide">→</button><button id="nb" title="Speaker notes (N)">Notes</button><button id="fs" title="Full screen (F)">Full screen</button><a href="./">Details</a></div>
+<script>
+// A copy of session-picker for the browser. Every session here is made up.
+function demo(el){
+  const mine=[
+    {id:1,t:'Fix the login page',p:'why does the login button do nothing on mobile?',a:'2h ago',r:'The button was behind an invisible layer. I moved the layer, and the button works now.'},
+    {id:2,t:'Dark mode switch',p:'Add a dark mode switch to the settings page',a:'3h ago',r:'Done. The switch is on the settings page and remembers your choice.'},
+    {id:3,t:'Write tests for the cart',p:'also test an empty cart',a:'1d ago',r:'Added a test for an empty cart. All tests pass.'},
+    {id:4,t:'Plan the new home page',p:'make the heading shorter',a:'3d ago',r:'Shorter heading: "Fresh bread, every morning".'},
+    {id:5,t:'Set up the project',p:'add a README',a:'6d ago',r:'Added a README with the steps to start the project.'}];
+  const other=[{id:6,t:'Holiday photo page',p:'show the photos in a grid',a:'5h ago',o:'photos'},{id:7,t:'Recipe search',p:'search by ingredient too',a:'2d ago',o:'recipes'}];
+  let now=2,open=true,all=false,q='',at=1;
+  const mk=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
+  el.classList.add('term');
+  const top=mk('div','top'),chat=mk('div','chat'),pane=mk('div','pane'),find=mk('label','find','Search:'),inp=mk('input'),bar=mk('div','bar'),count=mk('span'),keys=mk('span'),rows=mk('div','rows'),foot=mk('div','','↑↓ move · Enter resume · Esc close'),btn=mk('button','open','[ Sessions ]'),box=mk('div','box','❯ '),say=mk('div','say');
+  const scope=mk('button'),slash=mk('button','','/: search');
+  inp.placeholder='title or last prompt';inp.autocomplete='off';say.setAttribute('role','status');foot.style.color='#a8a8a8';
+  find.append(inp);keys.append(scope,' ',slash);bar.append(count,keys);pane.append(find,bar,rows,foot);top.append(chat,pane);el.append(top,btn,box,say);
+  const list=()=>{const order=[mine[0],mine[1],other[0],mine[2],other[1],mine[3],mine[4]];const w=q.toLowerCase().split(/\s+/).filter(Boolean);
+    return(all?order:mine).filter(s=>w.every(x=>(s.t+' '+s.p).toLowerCase().includes(x)))};
+  const picks=()=>list().filter(s=>s.id!==now);
+  const tell=t=>{say.textContent=t;clearTimeout(tell.t);tell.t=setTimeout(()=>say.textContent='',5000)};
+  function draw(focus){
+    const cur=mine.find(s=>s.id===now);chat.replaceChildren(mk('p','','❯ '+cur.p),mk('p','','● '+cur.r));
+    pane.classList.toggle('closed',!open);top.classList.toggle('shut',!open);btn.setAttribute('aria-expanded',open);
+    const l=list();if(!picks().some(s=>s.id===at))at=picks()[0]?.id;
+    count.textContent=(all?'All projects':'This project')+' · '+l.length+(l.length===1?' session':' sessions')+(q.trim()?' matching "'+q.trim()+'"':'');
+    scope.textContent=all?'a: this project':'a: all projects';
+    rows.replaceChildren(...l.map(s=>{const me=s.id===now,r=mk(me?'div':'button','row'+(me?' now':s.id===at?' on':'')),h=mk('span');
+      h.append(mk('b','',s.t),mk('em','',me?'● active':(s.o?s.o+' · ':'')+s.a));r.append(h,mk('i','',s.p));
+      if(!me){r.dataset.id=s.id;r.onclick=()=>pick(s);r.onfocus=()=>{at=s.id;rows.querySelectorAll('.row').forEach(x=>x.classList.toggle('on',x===r))}}return r}));
+    if(!l.length)rows.append(mk('p','','No session matches your search.'));
+    if(focus)rows.querySelector('[data-id="'+at+'"]')?.focus({preventScroll:true});
+    rows.querySelector('.on')?.scrollIntoView&&(()=>{const o=rows.querySelector('.on'),d=o.offsetTop-rows.offsetTop;if(d<rows.scrollTop)rows.scrollTop=d;else if(d+o.offsetHeight>rows.scrollTop+rows.clientHeight)rows.scrollTop=d+o.offsetHeight-rows.clientHeight})();
+  }
+  function shut(){open=false;draw();btn.focus({preventScroll:true})}
+  function pick(s){if(s.o){shut();tell('That session is in another project. The real mod copies a command to paste in a new terminal.')}else{now=s.id;shut();tell('Resumed "'+s.t+'". Click [ Sessions ] to open the list again.')}}
+  btn.onclick=()=>{open=!open;q=inp.value='';all=false;if(open)at=undefined;draw(open)};
+  scope.onclick=()=>{all=!all;draw(true)};slash.onclick=()=>inp.focus();
+  inp.oninput=()=>{q=inp.value;draw()};
+  el.addEventListener('keydown',e=>{if(!open)return;const typing=e.target===inp,p=picks(),i=p.findIndex(s=>s.id===at);
+    if(e.key==='Escape')shut();
+    else if(e.key==='ArrowDown'){at=typing?p[0]?.id:p[Math.min(i+1,p.length-1)]?.id;draw(true)}
+    else if(e.key==='ArrowUp'){if(typing)return;if(i<=0)inp.focus();else{at=p[i-1].id;draw(true)}}
+    else if(typing&&e.key==='Enter')draw(true);
+    else if(!typing&&e.key==='a')scope.click();
+    else if(!typing&&e.key==='/')inp.focus();
+    else return;
+    e.preventDefault();e.stopPropagation()});
+  draw();
+}
+// [from the left lane pair?, direction, label, explanation]
+const FLOW=[
+ ['l','','click','You click [ Sessions ]. Claude Code notices the click, because it draws the button for the mod.'],
+ ['r','','"button pressed"','Claude Code runs the function the mod gave to the button.'],
+ ['r','back','read files','The mod asks Claude Code to read your saved session files. It finds each title, age and last prompt.'],
+ ['r','back','open my pane','The mod asks for a pane: $.ui.open.'],
+ ['r','','"draw it"','Claude Code asks the mod what is inside the pane. This event is called ui.render.'],
+ ['r','back','here is the list','The mod answers with rows made of Box, Text and Button. Now you see the list.'],
+ ['l','','pick a row','You click a session. Claude Code tells the mod, in the same way as in step 2.'],
+ ['r','back','resume it','The mod closes the pane and asks for that session: $.session.load. Claude Code opens it.']];
+function flow(el,onStep){el.innerHTML='<div class="lanes"><span>You</span><span>Claude Code</span><span>The mod</span></div><div class="flow">'+FLOW.map((m,i)=>`<button class="msg ${m[0]} ${m[1]}"><span>${i+1}. ${m[2]}</span></button>`).join('')+'</div>';
+ const b=[...el.querySelectorAll('.msg')];const go=i=>{b.forEach((x,j)=>x.classList.toggle('on',i===j));onStep?.(i)};b.forEach((x,i)=>x.onclick=()=>go(i));return go}
+{
+const $=s=>document.querySelector(s),S=[...document.querySelectorAll('.s')],P={"list":[{"name":"Make the mod","was":["I want you to create a Claude mod to list the previous sessions for me to pick and resume. You can create the mod with row bands for easy use, according to best design. You can open a pane."],"better":"Make a Claude Code mod that lists my previous sessions so I can pick one and resume it.\n\n- Place: a pane that opens only when I ask for it.\n- Each row: the title, how long ago I used it, and my last prompt in dim text.\n- Look: striped rows, newest first, easy to read in a small window too.\n- Use: arrow keys and Enter, and a search box.\n- Limits: never change or delete my sessions.\n\nFirst check what a mod is able to do. Then ask me about anything that is not clear, with a few choices and your recommendation. Do not write code until I agree to the plan.\nWhen it is built, test it in a real Claude Code window, not only with automated tests.","why":"\"best design\" means something different to everyone. This version says what to show, how to use it and what it must not do. It also asks for a real test."},{"name":"Show the active session","was":["Let's improve the mod for the active state when the pane is open on the current Claude session."],"better":"Improve session-picker: when the list is open, I cannot easily see which session I am in now.\n\n- Make the current session's row stand out with a colour and a badge that says \"active\".\n- It must look different from the row I am about to pick.\n- Keep the order of the list the same.\n\nShow me how it looks when you are done.","why":"it describes the problem (\"I cannot easily see…\"), not only the feature. \"Active state\" could also mean the highlighted row, so Claude had to guess what we meant."},{"name":"Add a button","was":["Can you improve it more? Instead of typing /sessions, add an interface or UI for me to click to open that pane, somewhere easy for me to click."],"better":"Improve session-picker: I want to open the list with one mouse click instead of typing /sessions.\n\n- Put a small button close to the box where I type, always visible, using only one line.\n- Clicking it opens the list, and I can use the arrow keys straight away.\n- Clicking it again closes the list.\n- Keep /sessions working too.\n\nTest it with real mouse clicks, in a small window and in a large one.","why":"it says where \"easy to click\" is, and what happens after the click. Testing in a small window matters: that is how we found that ↓ scrolled the list but did not move the highlight."},{"name":"Share it","was":["Create a repo for this mod so that I can install it anywhere and easily share it with anyone. The repo can contain many good mods in the future, so structure and organize it well. Also include documents and runbooks that are easy to follow and explain what we did to create the mod, so any beginner can understand and use it."],"better":"Create a public GitHub repository called claude-mods for this mod, so that anyone can install it with one line. I will add more mods later.\n\n- Structure: one folder for each mod, with its own code, tests and README.\n- Include a small starter mod to copy.\n- Guides in simple English for beginners: how to install, update and uninstall, how to fix problems, how to add a mod, how to release a version, a glossary, and the story of how we built this one.\n- Checks: one command that tests every mod, also run by GitHub on each push.\n- Privacy: before publishing, look for keys and personal information. Use made-up data in pictures.\n\nShow me the plan first. After publishing, install the mod from GitHub to prove that it works.","why":"it decides the important things: public or private, the name, and who the guides are for. \"After publishing, install it\" checks what other people will really get."},{"name":"Improve the guides","was":["Please improve the document with an enhanced version of my prompts, where I interacted with you or asked you, as an example use case to create the sessions mod. Commit and push.","Make sure it includes everything, also my feedback prompts, such as adding a sessions button."],"better":"Add a guide to claude-mods that shows every prompt I used to make session-picker, in order, including my feedback such as \"add a sessions button\".\n\nFor each one, show what I typed, a better version to copy, and why it is better.\nAdd templates with blanks, and one example for a different mod. Link it from the README.\nLeave out anything personal. Run all checks, then commit and push.","why":"it lists what each part of the page must contain, and what must be true before Claude publishes it."}],"template":"Make a Claude Code mod that [what you want to be able to do].\n\n- Place: [a pane / a button above the prompt / a slash command / I am not sure, suggest one].\n- It shows: [the information you want to see].\n- Use: [what you click or press, and what happens then].\n- Limits: it must never [what it must not do or change].\n\nFirst check what a mod is able to do. Then ask me about anything that is not clear, with a few choices and your recommendation. Do not write code until I agree to the plan.\nWhen it is built, test it in a real Claude Code window, not only with automated tests."};
+demo($('#demo'));$('#better').textContent=P.list[2].better;
+const step=flow($('#flow'),i=>$('#explain').textContent=(i+1)+'. '+FLOW[i][3]);step(0);
+let at=0;
+const fit=()=>{const h=innerHeight-(document.fullscreenElement?0:64),k=Math.min(innerWidth/1280,h/720),t=$('#stage');t.style.transform=`translate(${(innerWidth-1280*k)/2}px,${(h-720*k)/2}px) scale(${k})`};
+const go=i=>{at=Math.max(0,Math.min(S.length-1,i));S.forEach((s,j)=>s.classList.toggle('on',j===at));$('#num').textContent=(at+1)+' / '+S.length;$('#notes').textContent=S[at].dataset.n;history.replaceState(null,'','#'+(at+1))};
+const notes=()=>$('#notes').hidden=!$('#notes').hidden,full=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+$('#prev').onclick=()=>go(at-1);$('#nxt').onclick=()=>go(at+1);$('#nb').onclick=notes;$('#fs').onclick=full;
+addEventListener('keydown',e=>{if(e.target.matches('input')||e.ctrlKey||e.metaKey||e.altKey)return;const btn=e.target.closest('button,a');const k=e.key;
+ if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!btn))go(at+1);else if(k==='ArrowLeft'||k==='PageUp')go(at-1);else if(k==='Home')go(0);else if(k==='End')go(99);else if(k==='n'||k==='N')notes();else if(k==='f'||k==='F')full();else return;e.preventDefault()});
+let x0,y0;addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy))go(at+(dx<0?1:-1))});
+addEventListener('resize',fit);addEventListener('fullscreenchange',fit);addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1));fit();go((parseInt(location.hash.slice(1))||1)-1);
+}
+</script></body></html>
