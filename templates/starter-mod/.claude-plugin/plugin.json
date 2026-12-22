@@ -1,0 +1,8 @@
+{
+  "name": "starter-mod",
+  "version": "0.1.0",
+  "description": "A small working mod to copy: /starter opens a pane with a counter",
+  "author": { "name": "porhak" },
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}

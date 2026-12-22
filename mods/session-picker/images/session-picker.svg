@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 440" role="img" aria-label="A list of made-up sessions beside a Claude Code chat, with a Sessions button above the prompt" font-family="ui-monospace, Consolas, Menlo, monospace" font-size="14" xml:space="preserve">
+<rect x="0" y="0" width="1040" height="440" fill="#1a1a1a" rx="10"/>
+<circle cx="22" cy="20" r="6" fill="#ff5f57"/>
+<circle cx="42" cy="20" r="6" fill="#febc2e"/>
+<circle cx="62" cy="20" r="6" fill="#28c840"/>
+<text x="24" y="66" fill="#d4d4d4" text-anchor="start">❯ Add a dark mode switch to the settings page</text>
+<text x="24" y="100" fill="#d4d4d4" text-anchor="start">● Done. The switch is on the settings page and</text>
+<text x="24" y="120" fill="#d4d4d4" text-anchor="start">  remembers your choice.</text>
+<text x="24" y="352" fill="#d97757" font-weight="700" text-anchor="start">[ Sessions ]</text>
+<rect x="16" y="366" width="1008" height="1" fill="#555" />
+<text x="24" y="390" fill="#d4d4d4" text-anchor="start">❯</text>
+<rect x="38" y="376" width="9" height="18" fill="#d4d4d4" />
+<rect x="16" y="402" width="1008" height="1" fill="#555" />
+<rect x="500" y="38" width="524" height="322" fill="#262626" />
+<text x="514" y="62" fill="#d4d4d4" text-anchor="start">Search:</text>
+<text x="580" y="62" fill="#9a9a9a" text-anchor="start">title or last prompt</text>
+<text x="514" y="84" fill="#9a9a9a" text-anchor="start">This project · 5 sessions</text>
+<text x="1010" y="84" fill="#d97757" text-anchor="end">a: all projects   /: search</text>
+<rect x="508" y="100" width="508" height="42" fill="#383838" />
+<rect x="508" y="100" width="3" height="42" fill="#ffffff" />
+<text x="520" y="117" fill="#ffffff" font-weight="700" text-anchor="start">Fix the login page</text>
+<text x="1006" y="117" fill="#9a9a9a" text-anchor="end">2h ago</text>
+<text x="520" y="136" fill="#9a9a9a" text-anchor="start">why does the login button do nothing on mobile?</text>
+<text x="520" y="161" fill="#d97757" font-weight="700" text-anchor="start">Dark mode switch</text>
+<text x="1006" y="161" fill="#4eba65" font-weight="700" text-anchor="end">● active</text>
+<text x="520" y="180" fill="#9a9a9a" text-anchor="start">Add a dark mode switch to the settings page</text>
+<rect x="508" y="188" width="508" height="42" fill="#383838" />
+<text x="520" y="205" fill="#ffffff" font-weight="700" text-anchor="start">Write tests for the cart</text>
+<text x="1006" y="205" fill="#9a9a9a" text-anchor="end">1d ago</text>
+<text x="520" y="224" fill="#9a9a9a" text-anchor="start">also test an empty cart</text>
+<text x="520" y="249" fill="#ffffff" font-weight="700" text-anchor="start">Plan the new home page</text>
+<text x="1006" y="249" fill="#9a9a9a" text-anchor="end">3d ago</text>
+<text x="520" y="268" fill="#9a9a9a" text-anchor="start">make the heading shorter</text>
+<rect x="508" y="276" width="508" height="42" fill="#383838" />
+<text x="520" y="293" fill="#ffffff" font-weight="700" text-anchor="start">Set up the project</text>
+<text x="1006" y="293" fill="#9a9a9a" text-anchor="end">6d ago</text>
+<text x="520" y="312" fill="#9a9a9a" text-anchor="start">add a README</text>
+<text x="514" y="348" fill="#9a9a9a" text-anchor="start">↑↓ move · Enter resume · Esc close</text>
+<text x="24" y="424" fill="#9a9a9a" text-anchor="start">auto mode on</text>
+</svg>

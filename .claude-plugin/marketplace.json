@@ -1,0 +1,12 @@
+{
+  "name": "claude-mods",
+  "owner": { "name": "porhak" },
+  "description": "Small, useful mods for Claude Code",
+  "plugins": [
+    {
+      "name": "session-picker",
+      "source": "./mods/session-picker",
+      "description": "Pick a previous session from a clickable, searchable list and resume it"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "session-picker",
+  "version": "1.0.0",
+  "description": "Pick a previous session from a clickable, searchable list and resume it",
+  "author": { "name": "porhak" },
+  "homepage": "https://github.com/porhak/claude-mods/tree/main/mods/session-picker",
+  "repository": "https://github.com/porhak/claude-mods",
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}
