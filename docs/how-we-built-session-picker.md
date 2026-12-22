@@ -49,7 +49,7 @@ These files can be several megabytes. So the mod reads only the first 64 KB and 
    picking a row resumes the right one.
 2. **Real use.** We opened Claude Code, pressed real keys, clicked the button and looked at the screen.
 
-The second way found problems that the automated tests did not:
+Real use, and the check on GitHub, found problems that our first tests did not:
 
 | What we saw | Why | How we fixed it |
 | --- | --- | --- |
@@ -57,6 +57,7 @@ The second way found problems that the automated tests did not:
 | After Enter, search looked empty, but the list was still filtered | The box clears itself on Enter | The line below now says `matching "…"` |
 | The button had a strange gap | The terminal draws the icon ☰ wider than Claude Code expects | Used the plain word `Sessions` |
 | In a long list, ↓ scrolled but the highlight stayed | Claude Code scrolls a list that is taller than its pane | The mod now moves the highlight itself |
+| The tests passed on Windows but failed on GitHub | GitHub uses Linux, where file paths look different | The tests now try both kinds of path |
 
 **Lesson:** passing tests are not enough. Use the thing you made.
 
