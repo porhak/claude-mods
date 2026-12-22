@@ -36,7 +36,8 @@ loads the mod again each time you save a file.
 
 ## 4. Build your idea
 
-Change `hooks/register.tsx`, or ask Claude Code to help: describe what you want to see and click.
+Change `hooks/register.tsx`, or ask Claude Code to help. You can copy a request from
+[Prompts to make a mod](../prompts-to-make-a-mod.md#templates-to-fill-in).
 Keep everything inside your mod's folder. Files outside it are not installed.
 
 Add a test for each important thing the mod does. Then use the mod yourself, because

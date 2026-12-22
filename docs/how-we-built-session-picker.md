@@ -3,6 +3,9 @@
 This is the story of the first mod in this repository. We built it with Claude Code: a person
 described what they wanted, and Claude wrote and tested the code. The steps work for any mod.
 
+To see every request we typed, with a better version to copy, read
+[Prompts to make a mod](prompts-to-make-a-mod.md).
+
 ## Step 1: Say what you want
 
 The first request was one sentence: *list my previous sessions so I can pick one and resume it.*

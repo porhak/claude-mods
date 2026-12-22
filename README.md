@@ -44,6 +44,7 @@ The mod works straight away. For updates, removal and other ways to install, see
 
 **I want to make a mod**
 
+- [Prompts to make a mod](docs/prompts-to-make-a-mod.md): what to ask Claude Code, with examples and templates
 - [Add a new mod](docs/runbooks/add-a-mod.md)
 - [Release a new version](docs/runbooks/release-a-version.md)
 
